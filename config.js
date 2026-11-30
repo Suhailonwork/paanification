@@ -9,13 +9,13 @@ window.PAANIFICATION_CONFIG = {
   // Brand / contact
   brand: "Paanification",
   domain: "https://paanification.com",
-  phone: "+91 00000 00000",
-  whatsapp: "+910000000000",        // digits only, with country code
+  phone: "+91 92118 86907",
+  whatsapp: "919211886907",         // digits only, with country code
   email: "hello@paanification.com",
 
   // Social — set these from the Admin page
   instagramProfile: "https://www.instagram.com/paanification/",
-  facebookPageUrl: "https://www.facebook.com/paanification/",
+  facebookPageUrl: "",              // paste your Facebook page URL here (or via /admin.html)
 
   // Featured Instagram Reel/Post permalink shown on the homepage.
   // Example: https://www.instagram.com/reel/XXXXXXXXXXX/
