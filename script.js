@@ -21,10 +21,16 @@
   var waDigits = (s.whatsapp || "").replace(/[^0-9]/g, "");
   var waMsg = encodeURIComponent("Hi Paanification! I'd like to know more about your shower / tap water filters.");
   var waUrl = waDigits ? ("https://wa.me/" + waDigits + "?text=" + waMsg) : "#";
-  ["waOrder", "waFloat", "waIcon", "footWa"].forEach(function (id) {
+  ["waOrder", "waFloat", "waIcon", "footWa", "waProduct"].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.href = waUrl;
   });
+
+  // ---- Amazon / Flipkart shop links (fall back to a store search) ----
+  var amazonUrl = s.amazonUrl || "https://www.amazon.in/s?k=Paanification+shower+filter";
+  var flipkartUrl = s.flipkartUrl || "https://www.flipkart.com/search?q=Paanification%20shower%20filter";
+  ["amazonBtn", "footAmazon"].forEach(function (id) { var el = document.getElementById(id); if (el) el.href = amazonUrl; });
+  ["flipkartBtn", "footFlipkart"].forEach(function (id) { var el = document.getElementById(id); if (el) el.href = flipkartUrl; });
 
   // ---- Phone / email ----
   var call = document.getElementById("callBtn");

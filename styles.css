@@ -149,6 +149,35 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
 .tag { display: inline-block; background: var(--accent); color: #042c25; font-size: .72rem; font-weight: 700;
   padding: .2rem .6rem; border-radius: 999px; margin-bottom: .6rem; text-transform: uppercase; letter-spacing: .05em; }
 
+/* Featured product */
+.product-feature {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+  background: #fff; border: 1px solid var(--line); border-radius: 24px;
+  padding: 32px; box-shadow: var(--shadow-lg);
+}
+.product-media { position: relative; }
+.product-media img { border-radius: 18px; width: 100%; height: auto; }
+.media-badge {
+  position: absolute; top: 16px; left: 16px; background: #fff; color: var(--ink);
+  font-weight: 700; font-size: .82rem; padding: .4rem .8rem; border-radius: 999px; box-shadow: var(--shadow);
+}
+.product-info h3 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: .4rem; }
+.stars { display: flex; align-items: center; gap: .6rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.star-row { color: #f5a623; font-size: 1.15rem; letter-spacing: 2px; }
+.price-row { display: flex; align-items: center; gap: 1rem; margin: 0 0 1rem; }
+.price-row .price { font-size: 2rem; font-weight: 700; color: var(--brand-dark); }
+.instock { background: #e4f8ee; color: #1a8a53; font-weight: 600; font-size: .82rem; padding: .3rem .7rem; border-radius: 999px; }
+.feat-list { list-style: none; padding: 0; margin: 1rem 0 1.5rem; display: grid; gap: .55rem; }
+.feat-list li { position: relative; padding-left: 1.7rem; color: var(--ink-soft); font-size: .96rem; }
+.feat-list li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--accent); font-weight: 800; }
+.buy-btns { display: flex; flex-wrap: wrap; gap: .7rem; }
+.buy-btns .btn { flex: 1 1 auto; justify-content: center; }
+.btn-amazon { background: #ff9900; color: #111; }
+.btn-amazon:hover { background: #f08c00; transform: translateY(-2px); }
+.btn-flipkart { background: #2874f0; color: #fff; }
+.btn-flipkart:hover { background: #1c5fd0; transform: translateY(-2px); }
+.buy-note { margin: 1rem 0 0; font-size: .85rem; }
+
 /* Social feed */
 .social { background: var(--white); }
 .social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
@@ -228,6 +257,8 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
   .hero-grid { grid-template-columns: 1fr; }
   .hero-visual { max-width: 420px; margin: 0 auto; }
   .grid-3, .steps { grid-template-columns: 1fr; }
+  .product-feature { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
+  .product-media { max-width: 420px; margin: 0 auto; }
   .stats-grid { grid-template-columns: repeat(2,1fr); gap: 24px; }
   .social-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }

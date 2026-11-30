@@ -22,5 +22,9 @@ window.PAANIFICATION_CONFIG = {
   instagramReelUrl: "",
 
   // Optional: a specific Facebook post to feature (leave blank to show the Page feed)
-  facebookPostUrl: ""
+  facebookPostUrl: "",
+
+  // Shop links — paste your product listing URLs (leave blank to fall back to a store search)
+  amazonUrl: "",
+  flipkartUrl: ""
 };

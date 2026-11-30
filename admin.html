@@ -69,6 +69,20 @@
       </div>
 
       <div class="admin-card">
+        <h3>🛒 Shop links</h3>
+        <div class="field">
+          <label>Amazon product URL</label>
+          <input id="amazonUrl" placeholder="https://www.amazon.in/dp/XXXXXXXXXX" />
+          <div class="hint">Leave blank to send buyers to an Amazon search for your product.</div>
+        </div>
+        <div class="field">
+          <label>Flipkart product URL</label>
+          <input id="flipkartUrl" placeholder="https://www.flipkart.com/..." />
+          <div class="hint">Leave blank to send buyers to a Flipkart search for your product.</div>
+        </div>
+      </div>
+
+      <div class="admin-card">
         <h3>📞 Contact</h3>
         <div class="field"><label>WhatsApp number (with country code)</label><input id="whatsapp" placeholder="+91 90000 00000" /></div>
         <div class="field"><label>Phone</label><input id="phone" placeholder="+91 90000 00000" /></div>
@@ -96,7 +110,7 @@
   <script>
   (function () {
     var PASSCODE = "paani123"; // <-- change this
-    var FIELDS = ["instagramReelUrl","instagramProfile","facebookPageUrl","facebookPostUrl","whatsapp","phone","email"];
+    var FIELDS = ["instagramReelUrl","instagramProfile","facebookPageUrl","facebookPostUrl","amazonUrl","flipkartUrl","whatsapp","phone","email"];
     var KEY = "paanification_settings";
 
     var gate = document.getElementById("gate");
@@ -153,7 +167,9 @@
         instagramProfile: s.instagramProfile || "",
         facebookPageUrl: s.facebookPageUrl || "",
         instagramReelUrl: s.instagramReelUrl || "",
-        facebookPostUrl: s.facebookPostUrl || ""
+        facebookPostUrl: s.facebookPostUrl || "",
+        amazonUrl: s.amazonUrl || "",
+        flipkartUrl: s.flipkartUrl || ""
       };
       return "window.PAANIFICATION_CONFIG = " + JSON.stringify(cfg, null, 2) + ";\n";
     }
