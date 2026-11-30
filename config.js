@@ -1,0 +1,26 @@
+/*
+ * Paanification — site configuration (source of truth for ALL visitors)
+ * ---------------------------------------------------------------------
+ * The admin page (/admin.html) lets you edit these live and preview them.
+ * To make a change PERMANENT for every customer, paste the updated values
+ * here and redeploy (the admin page gives you a one-click "Copy config").
+ */
+window.PAANIFICATION_CONFIG = {
+  // Brand / contact
+  brand: "Paanification",
+  domain: "https://paanification.com",
+  phone: "+91 00000 00000",
+  whatsapp: "+910000000000",        // digits only, with country code
+  email: "hello@paanification.com",
+
+  // Social — set these from the Admin page
+  instagramProfile: "https://www.instagram.com/paanification/",
+  facebookPageUrl: "https://www.facebook.com/paanification/",
+
+  // Featured Instagram Reel/Post permalink shown on the homepage.
+  // Example: https://www.instagram.com/reel/XXXXXXXXXXX/
+  instagramReelUrl: "",
+
+  // Optional: a specific Facebook post to feature (leave blank to show the Page feed)
+  facebookPostUrl: ""
+};
