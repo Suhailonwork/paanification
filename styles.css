@@ -272,6 +272,10 @@ svg.ic { width: 1.4em; height: 1.4em; stroke: currentColor; fill: none; stroke-w
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .code-out { background: var(--bg-2); color: var(--navy); padding: 16px; border-radius: 12px; font-family: ui-monospace, "Cascadia Code", monospace;
   font-size: .82rem; white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow: auto; border: 1px solid var(--line); }
+.admin-note { background: #fff8e6; border: 1px solid #f0dca0; border-radius: 12px; padding: 14px 16px; color: #6b5316; text-align: left; margin-top: 1rem; max-width: 420px; margin-left: auto; margin-right: auto; }
+.admin-note b { color: #5a4512; }
+.admin-note a { color: var(--navy); }
+.admin-note code { background: #fdeec2; color: #5a4512; }
 
 /* Responsive */
 @media (max-width: 900px) {

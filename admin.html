@@ -28,12 +28,23 @@
     <div class="admin-wrap">
       <div class="admin-card center">
         <h2>Admin access</h2>
-        <p class="muted">Enter your passcode to manage the social feeds and contact details.</p>
-        <div class="field" style="max-width:320px;margin:1rem auto">
-          <input type="password" id="pass" placeholder="Passcode" />
+        <p class="muted">Enter your admin password to manage your reels, pages, shop links and contact details.</p>
+        <div class="field" style="max-width:340px;margin:1.2rem auto .4rem">
+          <input type="password" id="pass" placeholder="Admin password" autocomplete="current-password" />
         </div>
+        <p id="gateMsg" style="min-height:1.1em;margin:0 0 1rem;font-size:.9rem;color:#c0392b"></p>
         <button class="btn btn-primary" id="unlock">Unlock</button>
-        <p class="hint" style="margin-top:1rem">Default passcode: <b>paani123</b> — change it in <code>admin.html</code>.</p>
+        <p class="hint" style="margin-top:1.3rem"><a href="#" id="forgotLink">Forgot password?</a></p>
+        <div id="forgotHelp" class="admin-note" style="display:none">
+          <b>Reset your admin password</b>
+          <p style="margin:.4rem 0 0;font-size:.9rem">Your password is the <code>ADMIN_SECRET</code> stored securely in Vercel (not in this page). To change it:</p>
+          <ol style="margin:.5rem 0 0;padding-left:1.2rem;font-size:.9rem;line-height:1.7">
+            <li>Open <b>Vercel → your project → Settings → Environment Variables</b></li>
+            <li>Find <code>ADMIN_SECRET</code> → <b>Edit</b> → enter a new value → <b>Save</b></li>
+            <li><b>Redeploy</b> (Deployments → ⋯ → Redeploy)</li>
+            <li>Come back here and log in with the new password</li>
+          </ol>
+        </div>
       </div>
     </div>
   </section>
@@ -45,7 +56,7 @@
       <p class="center muted" style="margin-bottom:2rem">Set the reel and page shown to customers, plus your contact details.</p>
 
       <div class="admin-card">
-        <h3>📸 Instagram</h3>
+        <h3>Instagram</h3>
         <div class="field">
           <label>Featured Reel / Post URL</label>
           <input id="instagramReelUrl" placeholder="https://www.instagram.com/reel/XXXXXXXXXXX/" />
@@ -58,7 +69,7 @@
       </div>
 
       <div class="admin-card">
-        <h3>👍 Facebook</h3>
+        <h3>Facebook</h3>
         <div class="field">
           <label>Facebook page URL</label>
           <input id="facebookPageUrl" placeholder="https://www.facebook.com/yourpage/" />
@@ -72,7 +83,7 @@
       </div>
 
       <div class="admin-card">
-        <h3>🛒 Shop links</h3>
+        <h3>Shop links</h3>
         <div class="field">
           <label>Amazon product URL</label>
           <input id="amazonUrl" placeholder="https://www.amazon.in/dp/XXXXXXXXXX" />
@@ -86,34 +97,29 @@
       </div>
 
       <div class="admin-card">
-        <h3>📞 Contact</h3>
+        <h3>Contact</h3>
         <div class="field"><label>WhatsApp number (with country code)</label><input id="whatsapp" placeholder="+91 90000 00000" /></div>
         <div class="field"><label>Phone</label><input id="phone" placeholder="+91 90000 00000" /></div>
         <div class="field"><label>Email</label><input id="email" placeholder="hello@paanification.com" /></div>
       </div>
 
       <div class="admin-actions">
-        <button class="btn btn-primary" id="save">💾 Save &amp; preview</button>
-        <a class="btn btn-ghost" href="index.html" target="_blank">Open site ↗</a>
+        <button class="btn btn-primary" id="save">Save &amp; preview</button>
+        <a class="btn btn-ghost" href="index.html" target="_blank">Open site</a>
         <button class="btn btn-ghost" id="reset">Reset to defaults</button>
       </div>
 
       <div class="admin-card" style="margin-top:24px">
-        <h3>🚀 Publish to all visitors (live)</h3>
-        <p class="muted" style="font-size:.92rem">Saves straight to your MongoDB database through the site's API, so <b>every customer</b> sees the change instantly — no redeploy. Requires the site deployed with the database connected (<code>MONGODB_URI</code> + <code>ADMIN_SECRET</code> set in Vercel).</p>
-        <div class="field">
-          <label>Admin secret</label>
-          <input type="password" id="adminSecret" placeholder="The ADMIN_SECRET you set in Vercel" />
-          <div class="hint">Remembered for this browser session only — never stored in the page.</div>
-        </div>
-        <button class="btn btn-primary" id="publish">🚀 Publish now</button>
+        <h3>Publish to all visitors (live)</h3>
+        <p class="muted" style="font-size:.92rem">Saves straight to your MongoDB database through the site's API, so <b>every customer</b> sees the change instantly — no redeploy. Uses the password you logged in with.</p>
+        <button class="btn btn-primary" id="publish">Publish now</button>
         <p id="pubStatus" class="hint" style="margin-top:10px"></p>
       </div>
 
       <div class="admin-card" style="margin-top:24px">
-        <h3>🌐 No-database option</h3>
+        <h3>No-database option</h3>
         <p class="muted" style="font-size:.92rem">No database set up yet? “Save &amp; preview” updates this device only. To show your choices to all customers without a database, copy the config below, paste it into your <code>config.js</code> file, and redeploy.</p>
-        <button class="btn btn-ghost" id="copyCfg" style="margin-bottom:12px">📋 Copy config.js</button>
+        <button class="btn btn-ghost" id="copyCfg" style="margin-bottom:12px">Copy config.js</button>
         <pre class="code-out" id="cfgOut"></pre>
       </div>
     </div>
@@ -124,21 +130,49 @@
   <script src="config.js"></script>
   <script>
   (function () {
-    var PASSCODE = "paani123"; // <-- change this
     var FIELDS = ["instagramReelUrl","instagramProfile","facebookPageUrl","facebookPostUrl","amazonUrl","flipkartUrl","whatsapp","phone","email"];
     var KEY = "paanification_settings";
+    var SKEY = "paani_admin_secret";
 
     var gate = document.getElementById("gate");
     var panel = document.getElementById("panel");
+    var passEl = document.getElementById("pass");
+    var gateMsg = document.getElementById("gateMsg");
 
-    if (sessionStorage.getItem("paani_admin_ok") === "1") showPanel();
+    // Resume an unlocked session (password is kept only for this browser session).
+    if (sessionStorage.getItem("paani_admin_ok") === "1" && sessionStorage.getItem(SKEY)) showPanel();
 
     document.getElementById("unlock").addEventListener("click", tryUnlock);
-    document.getElementById("pass").addEventListener("keydown", function (e) { if (e.key === "Enter") tryUnlock(); });
+    passEl.addEventListener("keydown", function (e) { if (e.key === "Enter") tryUnlock(); });
+    document.getElementById("forgotLink").addEventListener("click", function (e) {
+      e.preventDefault();
+      var h = document.getElementById("forgotHelp");
+      h.style.display = (h.style.display === "none" || !h.style.display) ? "block" : "none";
+    });
+
     function tryUnlock() {
-      if (document.getElementById("pass").value === PASSCODE) {
-        sessionStorage.setItem("paani_admin_ok", "1"); showPanel();
-      } else { toast("Wrong passcode"); }
+      var pw = (passEl.value || "").trim();
+      if (!pw) { gateMsg.style.color = "#c0392b"; gateMsg.textContent = "Enter your password."; return; }
+      gateMsg.style.color = "var(--ink-soft)"; gateMsg.textContent = "Checking…";
+      fetch("/api/auth", { method: "POST", headers: { "x-admin-secret": pw } })
+        .then(function (r) { return r.json().then(function (j) { return { status: r.status, ok: r.ok, j: j }; }, function () { return { status: r.status, ok: r.ok, j: {} }; }); })
+        .then(function (res) {
+          if (res.ok) {
+            sessionStorage.setItem("paani_admin_ok", "1");
+            sessionStorage.setItem(SKEY, pw);
+            gateMsg.textContent = ""; showPanel();
+          } else if (res.status === 401) {
+            gateMsg.style.color = "#c0392b"; gateMsg.textContent = "Wrong password. Try again, or use “Forgot password?”.";
+          } else if (res.status === 500) {
+            gateMsg.style.color = "#c0392b"; gateMsg.textContent = "No admin password is set on the server yet — see “Forgot password?”.";
+          } else {
+            gateMsg.style.color = "#c0392b"; gateMsg.textContent = "Login error (" + res.status + ").";
+          }
+        })
+        .catch(function () {
+          gateMsg.style.color = "#c0392b";
+          gateMsg.textContent = "Can't reach the server. Login needs the live site (with ADMIN_SECRET set).";
+        });
     }
     function showPanel() { gate.style.display = "none"; panel.style.display = "block"; load(); fetchLive(); }
 
@@ -208,7 +242,7 @@
 
     document.getElementById("copyCfg").addEventListener("click", function () {
       var txt = buildCfgText();
-      navigator.clipboard.writeText(txt).then(function () { toast("config.js copied 📋"); },
+      navigator.clipboard.writeText(txt).then(function () { toast("config.js copied"); },
         function () { toast("Copy failed — select the text manually"); });
     });
 
@@ -217,15 +251,12 @@
       if (el) el.addEventListener("input", renderCfg);
     });
 
-    // ---- Publish to the live database via the API ----
-    var secEl = document.getElementById("adminSecret");
-    secEl.value = sessionStorage.getItem("paani_admin_secret") || "";
+    // ---- Publish to the live database via the API (uses the login password) ----
     function setPub(m) { document.getElementById("pubStatus").textContent = m; }
 
     document.getElementById("publish").addEventListener("click", function () {
-      var secret = (secEl.value || "").trim();
-      if (!secret) { setPub("Enter your admin secret first."); return; }
-      sessionStorage.setItem("paani_admin_secret", secret);
+      var secret = sessionStorage.getItem(SKEY) || "";
+      if (!secret) { setPub("Your session expired — please reload and log in again."); return; }
 
       var payload = {};
       FIELDS.forEach(function (f) { payload[f] = (document.getElementById(f).value || "").trim(); });
@@ -241,12 +272,12 @@
       })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
         .then(function (res) {
-          if (res.ok) { setPub("✅ Published live — every visitor sees it now."); toast("Published live ✓"); }
-          else if (res.status === 401) { setPub("❌ Wrong admin secret."); }
-          else { setPub("❌ " + ((res.j && res.j.error) || ("Error " + res.status))); }
+          if (res.ok) { setPub("Published live — every visitor sees it now."); toast("Published live"); }
+          else if (res.status === 401) { setPub("Password changed or session expired — reload and log in again."); }
+          else { setPub((res.j && res.j.error) || ("Error " + res.status)); }
         })
         .catch(function () {
-          setPub("❌ Could not reach the API. Is the site deployed with MONGODB_URI set?");
+          setPub("Could not reach the API. Is the site deployed with MONGODB_URI set?");
         });
     });
 
