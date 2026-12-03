@@ -67,6 +67,10 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
 .logo { display: flex; align-items: center; gap: .55rem; font-weight: 700; font-size: 1.25rem; color: var(--ink); }
 .logo .drop { width: 30px; height: 30px; }
+.brand-logo { padding: 0; }
+.logo-img { height: 46px; width: auto; display: block; border-radius: 8px; }
+.footer-logo-img { height: 54px; border-radius: 10px; margin-bottom: 1rem; }
+@media (max-width: 520px) { .logo-img { height: 38px; } }
 .nav-links { display: flex; gap: 1.6rem; align-items: center; }
 .nav-links a { color: var(--ink-soft); font-weight: 500; font-size: .96rem; }
 .nav-links a:hover { color: var(--brand-dark); }
