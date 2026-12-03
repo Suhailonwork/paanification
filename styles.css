@@ -53,12 +53,14 @@ svg.ic { width: 1.4em; height: 1.4em; stroke: currentColor; fill: none; stroke-w
 /* ===== Hand-built wordmark logo ===== */
 .wordmark { display: flex; align-items: center; gap: .6rem; }
 .wm-drop { width: 30px; height: 36px; flex: none; filter: drop-shadow(0 3px 7px rgba(43, 143, 212, .32)); }
+.wm-mark { height: 48px; width: auto; flex: none; display: block; border-radius: 10px; box-shadow: 0 4px 10px rgba(14, 39, 72, .22); }
 .wm-text { display: flex; flex-direction: column; line-height: 1; }
 .wm-name { font-weight: 800; font-size: 1.46rem; letter-spacing: -0.015em; }
 .wm-dark { color: var(--navy); }
 .wm-gold { color: var(--gold-2); }
 .wm-tag { font-size: .6rem; letter-spacing: .26em; text-transform: uppercase; color: var(--ink-dim); margin-top: 4px; font-weight: 600; }
 .wm-lg .wm-drop { width: 36px; height: 43px; }
+.wm-lg .wm-mark { height: 58px; }
 .wm-lg .wm-name { font-size: 1.7rem; }
 .wm-lg .wm-tag { font-size: .64rem; }
 
