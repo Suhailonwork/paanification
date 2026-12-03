@@ -1,0 +1,5 @@
+# Files kept in the repo but NOT deployed/served on the live site
+server.js
+*.md
+.env.example
+logo.jpg
