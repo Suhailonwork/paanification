@@ -10,18 +10,18 @@
   <meta name="author" content="Paanification" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://paanification.com/" />
-  <meta name="theme-color" content="#0a1a2e" />
+  <meta name="theme-color" content="#ffffff" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Paanification" />
   <meta property="og:title" content="Paanification — Shower &amp; Tap Water Filters" />
   <meta property="og:description" content="Filter out chlorine, rust and sediment from your shower and tap water for softer skin, healthier hair and cleaner water at home." />
   <meta property="og:url" content="https://paanification.com/" />
-  <meta property="og:image" content="https://paanification.com/logo.jpg" />
+  <meta property="og:image" content="https://paanification.com/og-image.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Paanification — Shower &amp; Tap Water Filters" />
   <meta name="twitter:description" content="Softer skin, healthier hair, cleaner water. Shop Paanification shower &amp; tap filters." />
-  <meta name="twitter:image" content="https://paanification.com/logo.jpg" />
+  <meta name="twitter:image" content="https://paanification.com/og-image.svg" />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,7 +34,7 @@
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "Organization", "@id": "https://paanification.com/#org", "name": "Paanification",
-        "url": "https://paanification.com/", "logo": "https://paanification.com/logo.jpg",
+        "url": "https://paanification.com/", "logo": "https://paanification.com/og-image.svg",
         "description": "Paanification makes shower and tap water filters that remove chlorine, rust, sediment and odour from hard water for healthier skin and hair.",
         "sameAs": ["https://www.instagram.com/paanification/"] },
       { "@type": "WebSite", "@id": "https://paanification.com/#website", "url": "https://paanification.com/", "name": "Paanification", "publisher": { "@id": "https://paanification.com/#org" } },
@@ -57,8 +57,16 @@
 
   <header class="site-header">
     <div class="container nav">
-      <a href="#top" class="logo brand-logo" aria-label="Paanification home">
-        <img src="logo.jpg" alt="Paanification — Paani ka purification" class="logo-img" width="1476" height="477" />
+      <a href="#top" class="logo wordmark" aria-label="Paanification home">
+        <svg class="wm-drop" viewBox="0 0 48 58" aria-hidden="true">
+          <defs><linearGradient id="wmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5bb6ef"/><stop offset="1" stop-color="#1b6fb0"/></linearGradient></defs>
+          <path d="M24 2C24 2 6 23 6 37a18 18 0 0 0 36 0C42 23 24 2 24 2z" fill="url(#wmg)"/>
+          <path d="M15 35a9 9 0 0 0 9 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+        </svg>
+        <span class="wm-text">
+          <span class="wm-name"><span class="wm-dark">Paani</span><span class="wm-gold">fication</span></span>
+          <span class="wm-tag">Paani ka purification</span>
+        </span>
       </a>
       <nav class="nav-links" id="navLinks">
         <a href="#benefits">Benefits</a>
@@ -83,7 +91,7 @@
           <h1>Turn hard water into <span class="grad">soft, healthy water</span></h1>
           <p class="lead">Paanification shower &amp; tap filters strip out chlorine, rust, sediment and odour — so your skin feels softer, your hair looks healthier and your water is cleaner. Fits in 5 minutes. No plumber needed.</p>
           <div class="hero-cta">
-            <a href="#products" class="btn btn-primary">Shop filters</a>
+            <a href="#products" class="btn btn-gold">Shop filters</a>
             <a href="#how" class="btn btn-ghost">See how it works</a>
           </div>
           <div class="hero-trust">
@@ -278,7 +286,17 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <img src="logo.jpg" alt="Paanification — Paani ka purification" class="footer-logo-img" width="1476" height="477" />
+          <div class="wordmark wm-lg footer-brand">
+            <svg class="wm-drop" viewBox="0 0 48 58" aria-hidden="true">
+              <defs><linearGradient id="wmgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5bb6ef"/><stop offset="1" stop-color="#1b6fb0"/></linearGradient></defs>
+              <path d="M24 2C24 2 6 23 6 37a18 18 0 0 0 36 0C42 23 24 2 24 2z" fill="url(#wmgf)"/>
+              <path d="M15 35a9 9 0 0 0 9 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+            </svg>
+            <span class="wm-text">
+              <span class="wm-name"><span class="wm-dark">Paani</span><span class="wm-gold">fication</span></span>
+              <span class="wm-tag">Paani ka purification</span>
+            </span>
+          </div>
           <p style="color:var(--ink-soft);font-size:.92rem;max-width:280px">Shower &amp; tap water filters for softer skin, healthier hair and cleaner water at home.</p>
           <div class="social-icons">
             <a id="igIcon" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
