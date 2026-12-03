@@ -11,7 +11,7 @@ window.PAANIFICATION_CONFIG = {
   domain: "https://paanification.com",
   phone: "+91 92118 86907",
   whatsapp: "919211886907",         // digits only, with country code
-  email: "hello@paanification.com",
+  email: "support@paanification.com",
 
   // Social — set these from the Admin page
   instagramProfile: "https://www.instagram.com/paanification/",
