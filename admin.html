@@ -102,24 +102,15 @@
         <div class="field"><label>Email</label><input id="email" placeholder="hello@paanification.com" /></div>
       </div>
 
-      <div class="admin-actions">
-        <button class="btn btn-primary" id="save">Save &amp; preview</button>
-        <a class="btn btn-ghost" href="index.html" target="_blank">Open site</a>
-        <button class="btn btn-ghost" id="reset">Reset to defaults</button>
-      </div>
-
-      <div class="admin-card" style="margin-top:24px">
-        <h3>Publish to all visitors (live)</h3>
-        <p class="muted" style="font-size:.92rem">Saves straight to your MongoDB database through the site's API, so <b>every customer</b> sees the change instantly — no redeploy. Uses the password you logged in with.</p>
-        <button class="btn btn-primary" id="publish">Publish now</button>
-        <p id="pubStatus" class="hint" style="margin-top:10px"></p>
-      </div>
-
-      <div class="admin-card" style="margin-top:24px">
-        <h3>No-database option</h3>
-        <p class="muted" style="font-size:.92rem">No database set up yet? “Save &amp; preview” updates this device only. To show your choices to all customers without a database, copy the config below, paste it into your <code>config.js</code> file, and redeploy.</p>
-        <button class="btn btn-ghost" id="copyCfg" style="margin-bottom:12px">Copy config.js</button>
-        <pre class="code-out" id="cfgOut"></pre>
+      <div class="admin-card" style="margin-top:8px">
+        <h3>Publish your changes</h3>
+        <p class="muted" style="font-size:.92rem">Click <b>Publish</b> and <b>every visitor</b> sees your changes on the website instantly — no file edits, no redeploy.</p>
+        <div class="admin-actions" style="margin-top:4px">
+          <button class="btn btn-primary" id="publish" style="font-size:1.05rem;padding:.85rem 1.7rem">Publish — show on website</button>
+          <a class="btn btn-ghost" href="index.html" target="_blank">Open site to preview</a>
+          <button class="btn btn-ghost" id="reset">Reset to defaults</button>
+        </div>
+        <p id="pubStatus" class="hint" style="margin-top:12px"></p>
       </div>
     </div>
   </section>
@@ -186,7 +177,6 @@
             var el = document.getElementById(f);
             if (el && typeof j[f] === "string" && j[f] !== "" && !el.value) el.value = j[f];
           });
-          renderCfg();
         })
         .catch(function () {});
     }
@@ -201,7 +191,6 @@
     function load() {
       var s = settings();
       FIELDS.forEach(function (f) { var el = document.getElementById(f); if (el) el.value = s[f] || ""; });
-      renderCfg();
     }
 
     function collect() {
@@ -210,44 +199,8 @@
       return s;
     }
 
-    document.getElementById("save").addEventListener("click", function () {
-      localStorage.setItem(KEY, JSON.stringify(collect()));
-      renderCfg();
-      toast("Saved — open the site to preview ✓");
-    });
-
     document.getElementById("reset").addEventListener("click", function () {
       localStorage.removeItem(KEY); load(); toast("Reset to config.js defaults");
-    });
-
-    function buildCfgText() {
-      var s = collect();
-      var cfg = {
-        brand: s.brand || "Paanification",
-        domain: s.domain || "https://paanification.com",
-        phone: s.phone || "",
-        whatsapp: s.whatsapp || "",
-        email: s.email || "",
-        instagramProfile: s.instagramProfile || "",
-        facebookPageUrl: s.facebookPageUrl || "",
-        instagramReelUrl: s.instagramReelUrl || "",
-        facebookPostUrl: s.facebookPostUrl || "",
-        amazonUrl: s.amazonUrl || "",
-        flipkartUrl: s.flipkartUrl || ""
-      };
-      return "window.PAANIFICATION_CONFIG = " + JSON.stringify(cfg, null, 2) + ";\n";
-    }
-    function renderCfg() { document.getElementById("cfgOut").textContent = buildCfgText(); }
-
-    document.getElementById("copyCfg").addEventListener("click", function () {
-      var txt = buildCfgText();
-      navigator.clipboard.writeText(txt).then(function () { toast("config.js copied"); },
-        function () { toast("Copy failed — select the text manually"); });
-    });
-
-    FIELDS.forEach(function (f) {
-      var el = document.getElementById(f);
-      if (el) el.addEventListener("input", renderCfg);
     });
 
     // ---- Publish to the live database via the API (uses the login password) ----
