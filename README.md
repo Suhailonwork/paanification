@@ -51,6 +51,27 @@ git remote add origin https://github.com/<you>/paanification.git
 git push -u origin main
 ```
 
+## Live database (admin publishes to all visitors)
+The admin page can save to a **MongoDB** database through a serverless API, so changes
+appear for every visitor instantly — no redeploy. Files:
+- `api/settings.js` — `GET /api/settings` (public read) and `POST /api/settings` (admin write)
+- `package.json` — declares the `mongodb` dependency (Vercel installs it automatically)
+
+### One-time setup
+1. **MongoDB Atlas** → create a free cluster → **Database Access**: add a user + password →
+   **Network Access**: allow `0.0.0.0/0` (or Vercel's IPs) → **Connect → Drivers**: copy the
+   connection string.
+2. **Vercel** → your project → **Settings → Environment Variables**, add:
+   - `MONGODB_URI` = the Atlas connection string (with the real password)
+   - `ADMIN_SECRET` = any strong secret you choose (the admin panel asks for this to publish)
+   - `MONGODB_DB` = `paanification` (optional)
+3. **Redeploy** (Deployments → ⋯ → Redeploy).
+
+### Using it
+`/admin.html` → fill the fields → **🚀 Publish now** → enter your `ADMIN_SECRET`.
+The homepage reads `/api/settings` on load and falls back to `config.js` if the API isn't set up.
+See `.env.example` for the variable template. Never commit real secrets.
+
 ## Getting found on Google ("paanification")
 After deploy:
 1. Add the site to [Google Search Console](https://search.google.com/search-console), verify the domain.

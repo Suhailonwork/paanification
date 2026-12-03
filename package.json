@@ -1,0 +1,9 @@
+{
+  "name": "paanification",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Paanification website + settings API (MongoDB)",
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  }
+}

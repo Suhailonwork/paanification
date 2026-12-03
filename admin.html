@@ -96,8 +96,20 @@
       </div>
 
       <div class="admin-card" style="margin-top:24px">
-        <h3>🌐 Make it permanent for everyone</h3>
-        <p class="muted" style="font-size:.92rem">“Save &amp; preview” updates the site on <b>this device</b> only. To show your choices to <b>all customers</b>, copy the config below, paste it into your <code>config.js</code> file, and redeploy (or send it to whoever manages the site).</p>
+        <h3>🚀 Publish to all visitors (live)</h3>
+        <p class="muted" style="font-size:.92rem">Saves straight to your MongoDB database through the site's API, so <b>every customer</b> sees the change instantly — no redeploy. Requires the site deployed with the database connected (<code>MONGODB_URI</code> + <code>ADMIN_SECRET</code> set in Vercel).</p>
+        <div class="field">
+          <label>Admin secret</label>
+          <input type="password" id="adminSecret" placeholder="The ADMIN_SECRET you set in Vercel" />
+          <div class="hint">Remembered for this browser session only — never stored in the page.</div>
+        </div>
+        <button class="btn btn-primary" id="publish">🚀 Publish now</button>
+        <p id="pubStatus" class="hint" style="margin-top:10px"></p>
+      </div>
+
+      <div class="admin-card" style="margin-top:24px">
+        <h3>🌐 No-database option</h3>
+        <p class="muted" style="font-size:.92rem">No database set up yet? “Save &amp; preview” updates this device only. To show your choices to all customers without a database, copy the config below, paste it into your <code>config.js</code> file, and redeploy.</p>
         <button class="btn btn-ghost" id="copyCfg" style="margin-bottom:12px">📋 Copy config.js</button>
         <pre class="code-out" id="cfgOut"></pre>
       </div>
@@ -125,7 +137,23 @@
         sessionStorage.setItem("paani_admin_ok", "1"); showPanel();
       } else { toast("Wrong passcode"); }
     }
-    function showPanel() { gate.style.display = "none"; panel.style.display = "block"; load(); }
+    function showPanel() { gate.style.display = "none"; panel.style.display = "block"; load(); fetchLive(); }
+
+    // Pull current live values from the database so the admin edits what's actually published.
+    function fetchLive() {
+      if (location.protocol === "file:") return;
+      fetch("/api/settings", { headers: { accept: "application/json" } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j || typeof j !== "object") return;
+          FIELDS.forEach(function (f) {
+            var el = document.getElementById(f);
+            if (el && typeof j[f] === "string" && j[f] !== "" && !el.value) el.value = j[f];
+          });
+          renderCfg();
+        })
+        .catch(function () {});
+    }
 
     function settings() {
       var base = window.PAANIFICATION_CONFIG || {};
@@ -184,6 +212,39 @@
     FIELDS.forEach(function (f) {
       var el = document.getElementById(f);
       if (el) el.addEventListener("input", renderCfg);
+    });
+
+    // ---- Publish to the live database via the API ----
+    var secEl = document.getElementById("adminSecret");
+    secEl.value = sessionStorage.getItem("paani_admin_secret") || "";
+    function setPub(m) { document.getElementById("pubStatus").textContent = m; }
+
+    document.getElementById("publish").addEventListener("click", function () {
+      var secret = (secEl.value || "").trim();
+      if (!secret) { setPub("Enter your admin secret first."); return; }
+      sessionStorage.setItem("paani_admin_secret", secret);
+
+      var payload = {};
+      FIELDS.forEach(function (f) { payload[f] = (document.getElementById(f).value || "").trim(); });
+
+      // Also keep a local copy so this device previews what was just published.
+      localStorage.setItem(KEY, JSON.stringify(collect()));
+      setPub("Publishing…");
+
+      fetch("/api/settings", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-admin-secret": secret },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+        .then(function (res) {
+          if (res.ok) { setPub("✅ Published live — every visitor sees it now."); toast("Published live ✓"); }
+          else if (res.status === 401) { setPub("❌ Wrong admin secret."); }
+          else { setPub("❌ " + ((res.j && res.j.error) || ("Error " + res.status))); }
+        })
+        .catch(function () {
+          setPub("❌ Could not reach the API. Is the site deployed with MONGODB_URI set?");
+        });
     });
 
     var tEl = document.getElementById("toast"), tT;
